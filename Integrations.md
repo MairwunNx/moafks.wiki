@@ -50,14 +50,14 @@ Plan counts AFK time as play time. Subtract Mo’Afks’ number to see time real
 
 ## WorldAPI
 
-With [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 3.4.0 or newer installed, Mo’Afks shares its numbers under `/api/v1/extensions/moafks`. Every resource is public, unless you list `moafks` in WorldAPI’s `extensions.private`.
+With [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 4.5.0 or newer installed, Mo’Afks shares its numbers under `/api/v1/extensions/moafks`. Every resource is public, unless you list `moafks` in WorldAPI’s `extensions.private`. An older WorldAPI gets nothing from Mo’Afks 2.4.0, and the log says so in one line. `GET /api/v1/extensions` describes each resource: its parameters and the fields it answers with.
 
 | Path | What it returns |
 |---|---|
 | `stats` | The server’s totals: `afkNow`, `players`, `entries` (times AFK), `manual` and `auto` (with `/afk` and by idling, since 2.3.0), `seconds` and `minutes` AFK |
 | `afk` | Players AFK now: `uuid`, `name`, `since`, `seconds`, `kind` (`manual` or `auto`), and `reason` |
 | `players/{player}` | One player by UUID or name: `afk`, `kind`, `reason`, `entries`, `manual`, `auto`, `seconds`, `minutes`, and `rank` by time AFK |
-| `leaderboards/time`, `leaderboards/entries` | Players by time AFK in seconds, or by times AFK, shaped like WorldAPI’s own leaderboards. `?limit=1..500`, 10 by default |
+| `leaderboards/time`, `leaderboards/entries` | Players by time AFK in seconds, or by times AFK, shaped like WorldAPI’s own leaderboards. `?limit=1..500`, 10 by default. Another board answers 400 |
 
 Vanished players stay out of everything about now. Their spell counts once it ends.
 

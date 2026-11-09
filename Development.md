@@ -4,7 +4,7 @@
 - Paper API 26.3 and Adventure MiniMessage
 - kotlinx-serialization with kaml for the config
 - MaxMind DB reader for the country database
-- Optional, compile-only: PlaceholderAPI, MiniPlaceholders, Plan, and TAB’s API
+- Optional, compile-only: PlaceholderAPI, MiniPlaceholders, Plan, TAB’s API, and WorldAPI’s expansion API 2
 
 ## How the code fits together
 
@@ -24,6 +24,7 @@ Everything sits in `src/main/kotlin/ru/mairwunnx/moafks/`.
 | `AfkCommand.kt`, `MoAfksCommand.kt` | The commands |
 | `Placeholders.kt`, `AdventurePlaceholders.kt`, `Collision.kt`, `Plan.kt` | PlaceholderAPI, MiniPlaceholders, TAB, and Plan. Each loads only when its plugin is there |
 | `Vanish.kt` | Who is vanished |
+| `WorldApi.kt` | The `moafks` namespace in WorldAPI: an `Expansion` object whose fields declare its parameters and resources, with a record for each answer. It loads only when WorldAPI 4.5.0 or newer is there |
 
 The repository’s `CLAUDE.md` holds the rules that keep it working and a table of every Paper event the plugin handles, with its switch.
 
@@ -42,7 +43,7 @@ The repository’s `CLAUDE.md` holds the rules that keep it working and a table 
 2. `.claude/scripts/paper_smoke.py` starts a real Paper with the jar and the optional plugins, and fails on any error about Mo’Afks:
 
    ```sh
-   python3 -I .claude/scripts/paper_smoke.py --game 26.3 --plugin build/libs/moafks-dev.jar --modrinth placeholderapi --modrinth plan --jar https://cdn.modrinth.com/data/HQyibRsN/versions/N2WfJ0ll/MiniPlaceholders-Paper-3.2.0.jar --command "papi list" --command "miniplaceholders expansions" --expect "registered internal expansion: moafks" --expect "Registered extension: Mo’Afks" --expect "^moafks$" --ignore "Plan\] Failed to enable geolocation"
+   python3 -I .claude/scripts/paper_smoke.py --game 26.3 --plugin build/libs/moafks-dev.jar --modrinth placeholderapi --modrinth plan --jar https://cdn.modrinth.com/data/HQyibRsN/versions/N2WfJ0ll/MiniPlaceholders-Paper-3.2.0.jar --jar https://github.com/MairwunNx/minecraft-worldapi/releases/latest/download/worldapi-paper.jar --command "papi list" --command "miniplaceholders expansions" --expect "registered internal expansion: moafks" --expect "Registered extension: Mo’Afks" --expect "^moafks$" --expect "WorldAPI found" --expect "MoAfks shares moafks: 4 resources, 0 topics" --ignore "Plan\] Failed to enable geolocation"
    ```
 
 3. The console can’t go AFK, so anything about a player needs a game client: `/afk`, idling, and a night with someone AFK.
