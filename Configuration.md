@@ -8,6 +8,7 @@ A bad sound or particle id logs a warning and turns off only that effect; the re
 |---|---|---|
 | `enabled` | `true` | `false` turns the plugin off; nobody goes AFK |
 | `debug` | `false` | Logs who goes AFK and why, and how each language was picked |
+| `metrics` | `true` | `false` turns bStats off for this plugin |
 | `sleep_ignored` | `true` | AFK players don’t keep the night from passing |
 
 ## `locales` and `geoip`
