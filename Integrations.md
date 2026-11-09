@@ -61,6 +61,15 @@ With [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 4.5.0 or newer 
 
 Vanished players stay out of everything about now. Their spell counts once it ends.
 
+With WorldAPI 4.6.0 or newer, a client with `players:moderate`, like the [MCP server](https://github.com/MairwunNx/minecraft-mcp), can also put a player into AFK and take them out. Both answer with `player`, `afk`, `changed`, `reason`, `since`, and `seconds`, and WorldAPI’s audit log keeps every call:
+
+| Action | What it does |
+|---|---|
+| `POST players/{player}/afk` | Puts an online player into AFK, as `/afk [reason]` does. The body may carry `reason`, cut to `manual.reason_length`. Anti-abuse still applies: a refusal answers 400 with why. A player already AFK stays as they are, with `changed: false` |
+| `DELETE players/{player}/afk` | Takes an online player out of AFK, as acting does: they hear they’re back, and a spot that hurts moves them. A player who isn’t AFK gets `changed: false` |
+
+A player who isn’t online answers 404. On WorldAPI 4.5 the resources above work, these two don’t exist, and the log asks for 4.6.0 in one line.
+
 ## Grafana
 
 Each release carries `moafks.json`, a [Grafana](https://grafana.com) dashboard over WorldAPI’s `moafks` resources: AFK now, times AFK and how, time AFK, and the two boards. It needs the [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source with your WorldAPI’s `/api/v1` as its URL. Import the file and pick that data source in the `worldapi` variable. [minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana/wiki/Data-sources) shows how to set one up.
