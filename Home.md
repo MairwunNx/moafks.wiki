@@ -8,7 +8,7 @@ Mo’Afks gives players on Paper servers a safe AFK mode. They type `/afk` or st
 4. [Commands and permissions](Commands-and-permissions)
 5. [Configuration](Configuration): every key in `config.yml`.
 6. [Languages](Languages): how each player gets their language, and how to add one.
-7. [Integrations](Integrations): PlaceholderAPI, TAB, MiniPlaceholders, Plan, and vanish plugins.
+7. [Integrations](Integrations): PlaceholderAPI, TAB, MiniPlaceholders, Plan, WorldAPI, Allay, and vanish plugins.
 8. [FAQ](FAQ)
 
 ## For developers

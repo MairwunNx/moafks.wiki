@@ -65,6 +65,20 @@ Vanished players stay out of everything about now. Their spell counts once it en
 
 Each release carries `moafks.json`, a [Grafana](https://grafana.com) dashboard over WorldAPI’s `moafks` resources: AFK now, times AFK and how, time AFK, and the two boards. It needs the [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source with your WorldAPI’s `/api/v1` as its URL. Import the file and pick that data source in the `worldapi` variable. [minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana/wiki/Data-sources) shows how to set one up.
 
+## Allay
+
+With [Allay](https://github.com/allay-ai/minecraft) 6.33 or newer installed, players can ask the AI helper about AFK, and Allay reads this server’s own settings instead of guessing. It gets three tools and a few lines on how Mo’Afks works:
+
+| Tool | Who may use it | What it does |
+|---|---|---|
+| `afk` | Everyone, in `/askall` too | Who is AFK now, since when, and whether by `/afk` or by idling. The reason comes as the player’s own words, and never in `/askall`, where everyone reads the answer |
+| `afk_rules` | Everyone, in `/askall` too | This server’s rules: seconds until auto-AFK, the kick limit and its warnings, the protections, when going AFK is refused, whether AFK players pick up items, whether they count for sleeping, and what brings a player back |
+| `go_afk` | The asker, with `moafks.afk`, never in `/askx` | Puts the asker into AFK, as `/afk [reason]` does, with a reason of up to 64 characters if they gave one |
+
+Asking is activity: the chat line or `/ask` ends AFK. So `go_afk` starts AFK on the next tick, after the question, and the question doesn’t undo it. Anything the player does afterwards, another question included, brings them back. Anti-abuse still applies: in a fight, while falling, or with a mob after them, Allay says why not and when to try again. Vanished players never show, and Allay names other players only as its own privacy rules allow.
+
+With an older Allay, Mo’Afks runs as before and logs one warning. To leave Mo’Afks out of Allay, list `moafks` in Allay’s `expansions.disabled`.
+
 ## Vanish plugins
 
 SuperVanish, PremiumVanish, Essentials, and any vanish plugin that marks hidden players the usual way work without setup. [How AFK works](How-AFK-works#vanished-players) explains what stays hidden.
