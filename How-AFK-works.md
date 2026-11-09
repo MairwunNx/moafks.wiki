@@ -48,7 +48,7 @@ With `sleep_ignored` on, AFK players don’t count when the server checks whethe
 A player comes back the moment they act. Each kind of activity is a switch under `exit_triggers`, and each also restarts the idle timer:
 
 - the movement keys, jumping, sneaking, and sprinting;
-- turning the camera by more than `look_degrees` (30);
+- turning the camera by more than `look_degrees` (30) from where it pointed when AFK began, or at the last activity;
 - chatting, and any command but `/afk` and `/moafks`;
 - attacking, clicking a block, an entity, or the air;
 - breaking or placing a block;
