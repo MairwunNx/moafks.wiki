@@ -1,4 +1,4 @@
-You need JDK 25; Gradle downloads it through the foojay resolver when it’s missing.
+You need JDK 25. Gradle downloads it through the foojay resolver when it’s missing.
 
 1. Clone the repository:
 
@@ -17,6 +17,6 @@ You need JDK 25; Gradle downloads it through the foojay resolver when it’s mis
 
 3. Put the jar in a Paper 26.3 server’s `plugins/` and start it.
 
-Local builds are `dev`; CI builds carry the commit, like `dev-1f25537`. Only the “Release” workflow sets a real version; see [Releasing](Releasing).
+Local builds are `dev`, and CI builds carry the commit, like `dev-1f25537`. Only the “Release” workflow sets a real version: see [Releasing](Releasing).
 
 Next: [Development](Development)

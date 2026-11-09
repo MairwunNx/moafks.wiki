@@ -13,16 +13,16 @@ Everything sits in `src/main/kotlin/ru/mairwunnx/moafks/`.
 | File | What it does |
 |---|---|
 | `MoAfksPlugin.kt` | Startup, shutdown, and `reload()` |
-| `Settings.kt` | `config.yml`; every field has a default, and `migrate()` turns a 1.x config into switches |
+| `Settings.kt` | `config.yml`. Every field has a default, and `migrate()` turns a 1.x config into switches |
 | `Rules.kt` | The decisions, apart from Bukkit: what counts as activity, which damage is cancelled, when AFK is refused, which warning is due |
 | `Afk.kt` | Who is AFK, entering and leaving, the idle timer, the limit, and putting back what AFK changed |
 | `ProtectionListener.kt` | Every event that could hurt, move, or reward an AFK player |
 | `ActivityListener.kt` | What the player does with their own hands |
 | `SessionListener.kt` | The country lookup at login, quiet exits on quit, death, and world change |
-| `AfkEffects.kt`, `SafeSpot.kt` | Sounds, particles, the name mark; the safe spot on return |
+| `AfkEffects.kt`, `SafeSpot.kt` | Sounds, particles, and the name mark, plus the safe spot on return |
 | `Languages.kt`, `GeoIp.kt`, `Messenger.kt` | Message keys, picking a language, the country database, rendering per reader |
 | `AfkCommand.kt`, `MoAfksCommand.kt` | The commands |
-| `Placeholders.kt`, `AdventurePlaceholders.kt`, `Collision.kt`, `Plan.kt` | PlaceholderAPI, MiniPlaceholders, TAB, and Plan; each loads only when its plugin is there |
+| `Placeholders.kt`, `AdventurePlaceholders.kt`, `Collision.kt`, `Plan.kt` | PlaceholderAPI, MiniPlaceholders, TAB, and Plan. Each loads only when its plugin is there |
 | `Vanish.kt` | Who is vanished |
 
 The repository’s `CLAUDE.md` holds the rules that keep it working and a table of every Paper event the plugin handles, with its switch.

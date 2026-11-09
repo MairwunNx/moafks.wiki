@@ -1,6 +1,6 @@
 ## The [AFK] mark doesn’t show in the player list
 
-Another plugin, usually TAB, formats the list and overwrites the mark. Put `%moafks_tag%` into that plugin’s prefix; [Integrations](Integrations#tab) shows how.
+Another plugin, usually TAB, formats the list and overwrites the mark. Put `%moafks_tag%` into that plugin’s prefix: [Integrations](Integrations#tab) shows how.
 
 ## Other players can still push an AFK player
 
@@ -12,7 +12,7 @@ The idle timer waits while the player is in danger: in a fight, falling, burning
 
 ## A player in an AFK pool keeps leaving AFK mode
 
-They shouldn’t: water, pistons, and minecarts moving a player never count as activity. Check the log with `debug` on; it names the trigger that brought them back.
+They shouldn’t: water, pistons, and minecarts moving a player never count as activity. Check the log with `debug` on: it names the trigger that brought them back.
 
 ## Does AFK time count as play time?
 
@@ -20,7 +20,7 @@ Yes. Vanilla statistics stay as they are, play time included. `%moafks_afk_total
 
 ## Do AFK farms still work?
 
-Mobs keep spawning around an AFK player. By default the player picks up no items or experience; `gains.items` and `gains.experience` change that. A farm that needs clicks needs an active player, who isn’t protected.
+Mobs keep spawning around an AFK player. By default the player picks up no items or experience. `gains.items` and `gains.experience` change that. A farm that needs clicks needs an active player, who isn’t protected.
 
 ## Can I exempt someone from the time limit?
 

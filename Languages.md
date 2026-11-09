@@ -32,11 +32,11 @@ The files in `lang/` use [MiniMessage](https://docs.advntr.dev/minimessage/forma
 
 - A key missing from a language file comes from the default language.
 - An empty string turns a message off for that language.
-- `<player>`, `<display_name>`, `<reason>`, and `<time>` fill in where a message uses them; each file’s header lists them.
+- `<player>`, `<display_name>`, `<reason>`, and `<time>` fill in where a message uses them, and each file’s header lists them.
 - `<papi:name>` shows PlaceholderAPI’s `%name%`, and MiniPlaceholders tags work too, both for the player the message is about. See [Integrations](Integrations).
 
 A player’s own words, like their name or an AFK reason, stay plain text, so nobody can slip tags into a message.
 
-When an update adds a message, the changelog names the new keys. If you keep your own language files, add them; until then they come from the bundled English.
+When an update adds a message, the changelog names the new keys. If you keep your own language files, add them. Until then they come from the bundled English.
 
 Next: [Integrations](Integrations)

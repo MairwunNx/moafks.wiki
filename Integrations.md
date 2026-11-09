@@ -46,7 +46,7 @@ With [Plan](https://modrinth.com/plugin/plan) installed, Mo’Afks shows up on i
 - A player’s **Plugins** tab: AFK now and why, the time AFK across all sessions, how many times they went AFK, and how many of those were with `/afk` and by idling.
 - The **players table**: two columns, AFK now and time AFK.
 
-Plan counts AFK time as play time; subtract Mo’Afks’ number to see time really played. Plan reads these values when a player joins or leaves, every few minutes, and whenever someone goes AFK or comes back. The count of times AFK starts with 2.1.0, the split into `/afk` and idling with 2.3.0; the time AFK goes back as far as Mo’Afks has counted it. Since 2.3.0 Plan knows these numbers for offline players too: Mo’Afks keeps them in `plugins/MoAfks/stats.yml`.
+Plan counts AFK time as play time. Subtract Mo’Afks’ number to see time really played. Plan reads these values when a player joins or leaves, every few minutes, and whenever someone goes AFK or comes back. The count of times AFK starts with 2.1.0, the split into `/afk` and idling with 2.3.0. The time AFK goes back as far as Mo’Afks has counted it. Since 2.3.0 Plan knows these numbers for offline players too: Mo’Afks keeps them in `plugins/MoAfks/stats.yml`.
 
 ## WorldAPI
 
@@ -57,13 +57,13 @@ With [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi) 3.4.0 or newer 
 | `stats` | The server’s totals: `afkNow`, `players`, `entries` (times AFK), `manual` and `auto` (with `/afk` and by idling, since 2.3.0), `seconds` and `minutes` AFK |
 | `afk` | Players AFK now: `uuid`, `name`, `since`, `seconds`, `kind` (`manual` or `auto`), and `reason` |
 | `players/{player}` | One player by UUID or name: `afk`, `kind`, `reason`, `entries`, `manual`, `auto`, `seconds`, `minutes`, and `rank` by time AFK |
-| `leaderboards/time`, `leaderboards/entries` | Players by time AFK in seconds, or by times AFK, shaped like WorldAPI’s own leaderboards; `?limit=1..500`, 10 by default |
+| `leaderboards/time`, `leaderboards/entries` | Players by time AFK in seconds, or by times AFK, shaped like WorldAPI’s own leaderboards. `?limit=1..500`, 10 by default |
 
-Vanished players stay out of everything about now; their spell counts once it ends.
+Vanished players stay out of everything about now. Their spell counts once it ends.
 
 ## Grafana
 
-Each release carries `moafks.json`, a [Grafana](https://grafana.com) dashboard over WorldAPI’s `moafks` resources: AFK now, times AFK and how, time AFK, and the two boards. It needs the [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source with your WorldAPI’s `/api/v1` as its URL; import the file and pick that data source in the `worldapi` variable. [minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana/wiki/Data-sources) shows how to set one up.
+Each release carries `moafks.json`, a [Grafana](https://grafana.com) dashboard over WorldAPI’s `moafks` resources: AFK now, times AFK and how, time AFK, and the two boards. It needs the [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source with your WorldAPI’s `/api/v1` as its URL. Import the file and pick that data source in the `worldapi` variable. [minecraft-grafana](https://github.com/MairwunNx/minecraft-grafana/wiki/Data-sources) shows how to set one up.
 
 ## Vanish plugins
 

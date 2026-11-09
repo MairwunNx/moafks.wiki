@@ -1,4 +1,4 @@
-Mo’Afks needs Paper 26.3 or a fork of it, like Purpur, on Java 25. PlaceholderAPI, MiniPlaceholders, TAB, and Plan are optional; see [Integrations](Integrations).
+Mo’Afks needs Paper 26.3 or a fork of it, like Purpur, on Java 25. PlaceholderAPI, MiniPlaceholders, TAB, and Plan are optional: see [Integrations](Integrations).
 
 ## With Docker (recommended)
 
@@ -34,7 +34,7 @@ To take Mo’Afks from GitHub instead, use `PLUGINS: https://github.com/MairwunN
 
 ## What the first start creates
 
-- `plugins/MoAfks/config.yml`, the settings; see [Configuration](Configuration).
+- `plugins/MoAfks/config.yml`, the settings, described in [Configuration](Configuration).
 - `plugins/MoAfks/lang/`, one file per language: English, Russian, Spanish, Portuguese, and German.
 - `plugins/MoAfks/geoip/`, DB-IP’s free country database (about 4 MB), which picks each player’s language. See [Languages](Languages).
 

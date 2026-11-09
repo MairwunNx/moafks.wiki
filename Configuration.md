@@ -1,12 +1,12 @@
 Mo’Afks keeps its settings in `plugins/MoAfks/config.yml` and its messages in `plugins/MoAfks/lang/` (see [Languages](Languages)). Every key has a default, so you can delete the ones you don’t change. Run `/moafks reload` to apply changes without a restart.
 
-A bad sound or particle id logs a warning and turns off only that effect; the rest of the file still loads.
+A bad sound or particle id logs a warning and turns off only that effect. The rest of the file still loads.
 
 ## General
 
 | Key | Default | What it does |
 |---|---|---|
-| `enabled` | `true` | `false` turns the plugin off; nobody goes AFK |
+| `enabled` | `true` | `false` turns the plugin off: nobody goes AFK |
 | `debug` | `false` | Logs who goes AFK and why, and how each language was picked |
 | `metrics` | `true` | `false` turns bStats off for this plugin |
 | `sleep_ignored` | `true` | AFK players don’t keep the night from passing |
@@ -19,7 +19,7 @@ A bad sound or particle id logs a warning and turns off only that effect; the re
 | `locales.sources` | `[ ip, client ]` | Where a player’s language comes from, tried in order |
 | `locales.countries` | `ru`, `es`, `pt`, `de` lists | Language → the ISO 3166 country codes that get it |
 | `geoip.enabled` | `true` | Downloads and uses the country database |
-| `geoip.url` | DB-IP’s monthly file | Where the database comes from; `{year}` and `{month}` fill in |
+| `geoip.url` | DB-IP’s monthly file | Where the database comes from. `{year}` and `{month}` fill in |
 | `geoip.refresh_days` | `30` | Downloads a new database once the old one is this old |
 
 [Languages](Languages) explains how these work together.
@@ -50,7 +50,7 @@ Every `protection` switch is on by default, and both `gains` switches are off. [
 
 | Key | Default | Refuses AFK |
 |---|---|---|
-| `combat_seconds` | `15` | Within this many seconds of taking damage or hitting a mob or player; `0` turns it off |
+| `combat_seconds` | `15` | Within this many seconds of taking damage or hitting a mob or player. `0` turns it off |
 | `falling` | `true` | While falling or gliding |
 | `burning` | `true` | While on fire or freezing |
 | `liquids` | `true` | In water or lava |
@@ -91,6 +91,6 @@ Four sounds, each with `enabled`, `key`, `volume`, and `pitch`:
 | `effects.nickname.enabled` | `true` | Puts a mark in front of AFK players’ names in the player list |
 | `effects.nickname.mark` | `<gray><italic>[AFK]</italic></gray> ` | The mark, in MiniMessage |
 
-If TAB or another plugin formats the player list, it overwrites the mark. Turn `effects.nickname.enabled` off and use `%moafks_tag%` there instead; see [Integrations](Integrations#tab).
+If TAB or another plugin formats the player list, it overwrites the mark. Turn `effects.nickname.enabled` off and use `%moafks_tag%` there instead, as [Integrations](Integrations#tab) shows.
 
 Next: [Languages](Languages)
